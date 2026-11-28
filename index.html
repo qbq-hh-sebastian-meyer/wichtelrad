@@ -553,7 +553,15 @@
 
           const context = wheelAudioContext;
           const requestedAt = performance.now();
-          context.resume().then(() => {
+          let resumeOperation;
+          try {
+            resumeOperation = context.resume();
+          } catch (error) {
+            console.error("Der Dreh-Sound konnte nicht freigeschaltet werden.", error);
+            return;
+          }
+
+          Promise.resolve(resumeOperation).then(() => {
             const audioStart = context.currentTime + Math.max(0, requestedAt + 30 - performance.now()) / 1000;
             const audioEnd = audioStart + duration / 1000;
             if (!wheelNoiseBuffer) {
@@ -605,7 +613,6 @@
           const startingRotation = currentRotation;
           currentRotation += extraDegrees;
           const duration = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 450 : 5200;
-          startWheelSound(startingRotation, currentRotation, duration, step);
           wheel.style.transition = `transform ${duration}ms cubic-bezier(.12,.72,.08,1)`;
           wheel.style.transform = `rotate(${currentRotation}deg)`;
 
@@ -619,6 +626,7 @@
             resultName.textContent = displayName(displayedIndex);
             resultDialog.showModal();
           }, duration + 150);
+          startWheelSound(startingRotation, currentRotation, duration, step);
         }
 
         entryList.addEventListener("input", (event) => {
