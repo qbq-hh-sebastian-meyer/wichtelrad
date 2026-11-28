@@ -351,7 +351,7 @@
       <section class="layout" aria-label="Wichtelrad">
         <div class="wheel-card">
           <div class="wheel-wrap" id="wheel-wrap">
-            <svg id="wheel" viewBox="0 0 500 500" role="img" aria-label="Wichtelrad mit den auswählbaren Namen"></svg>
+            <svg id="wheel" viewBox="0 0 500 500" role="img" aria-label="Wichtelrad mit den auswählbaren Optionen"></svg>
             <div class="wheel-hub" aria-hidden="true">✦</div>
           </div>
           <p class="wheel-note">Zieh das Rad mit dem Finger nach unten oder drück den Knopf.</p>
@@ -371,11 +371,11 @@
             <div class="entry-list" id="entry-list"></div>
             <div class="config-actions">
               <button class="add-button" id="add-button" type="button">
-                <span aria-hidden="true">＋</span> Namen hinzufügen
+                <span aria-hidden="true">＋</span> Option hinzufügen
               </button>
               <span class="save-status" id="save-status" role="status">Wird auf diesem Gerät gespeichert</span>
             </div>
-            <p class="config-hint">Namen einfach bearbeiten oder entfernen. Die Liste bleibt auf diesem Gerät gespeichert.</p>
+            <p class="config-hint">Optionen einfach bearbeiten oder entfernen. Die Liste bleibt auf diesem Gerät gespeichert.</p>
             <p class="error-message" id="error-message" role="alert"></p>
           </section>
         </div>
@@ -483,12 +483,12 @@
         }
 
         function renderEntries(focusIndex = -1) {
-          entryCount.textContent = `${names.length} ${names.length === 1 ? "Name" : "Namen"}`;
+          entryCount.textContent = `${names.length} ${names.length === 1 ? "Option" : "Optionen"}`;
           addButton.disabled = names.length >= segmentLimit;
           entryList.innerHTML = names.map((name, index) => `
             <div class="entry">
               <span class="entry-swatch" style="background:${COLORS[index % COLORS.length]}" aria-hidden="true"></span>
-              <input type="text" maxlength="40" value="${escapeHtml(name)}" aria-label="Name ${index + 1}" data-index="${index}" ${spinning ? "disabled" : ""}>
+              <input type="text" maxlength="40" value="${escapeHtml(name)}" aria-label="Option ${index + 1}" data-index="${index}" ${spinning ? "disabled" : ""}>
               <button class="remove-button" type="button" aria-label="${escapeHtml(name)} entfernen" data-remove="${index}" ${names.length <= 2 || spinning ? "disabled" : ""}>×</button>
             </div>`).join("");
           if (focusIndex >= 0) entryList.querySelector(`input[data-index="${focusIndex}"]`)?.focus();
